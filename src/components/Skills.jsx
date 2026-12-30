@@ -12,7 +12,10 @@ const categoryIcons = {
 };
 
 const Skills = ({ skills }) => {
-  const [selected, setSelected] = useState("all");
+  // Default to first category ("cybersecurity") so mobile/desktop stays compact & scannable
+  const [selected, setSelected] = useState(
+    skills.categories[0]?.key || "cybersecurity"
+  );
   const [highlightedSkill, setHighlightedSkill] = useState(null);
 
   const visibleCategories =
@@ -26,18 +29,21 @@ const Skills = ({ skills }) => {
   );
 
   return (
-    <section id="skills" className="max-w-6xl mx-auto px-5 sm:px-8 py-24">
+    <section
+      id="skills"
+      className="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16 lg:py-20"
+    >
       <Reveal>
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
           <div>
-            <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#38bdf8] bg-[#2563eb]/15 border border-sky-400/25 px-3.5 py-1.5 rounded-full mb-4">
+            <p className="text-xs font-mono text-[#38bdf8] mb-2">
               {skills.subtitle}
-            </span>
-            <h2 className="font-sans text-3xl sm:text-5xl font-extrabold text-white tracking-tight flex flex-wrap gap-x-3">
+            </p>
+            <h2 className="font-sans text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight flex flex-wrap gap-x-3">
               {skills.title.split(" ").map((word, idx) => (
                 <span
                   key={idx}
-                  className="inline-block transition-[transform,color] duration-200 hover:-translate-y-1 hover:text-[#38bdf8] cursor-default"
+                  className="inline-block transition-[transform,color] duration-200 hover:-translate-y-0.5 hover:text-[#38bdf8] cursor-default"
                 >
                   {word}
                 </span>
@@ -49,7 +55,7 @@ const Skills = ({ skills }) => {
             href={skills.githubUrl}
             target="_blank"
             rel="noreferrer"
-            className="glass-cta self-start md:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm text-[#e2e8f0]"
+            className="glass-cta self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm text-[#e2e8f0]"
           >
             <GithubIcon className="w-4 h-4 text-[#38bdf8]" />
             <span>Profil GitHub</span>
@@ -58,49 +64,55 @@ const Skills = ({ skills }) => {
         </div>
       </Reveal>
 
-      {/* Interactive Category Filter Pills */}
-      <Reveal delay={70}>
-        <div className="flex flex-wrap items-center gap-2.5 mb-10">
-          <button
-            onClick={() => setSelected("all")}
-            className={`px-4 py-2 rounded-full text-sm font-medium transition-[transform,background-color,color,box-shadow,border-color] duration-200 active:scale-95 ${
-              selected === "all"
-                ? "bg-[#2563eb] text-white shadow-[0_8px_24px_rgba(37,99,235,0.5)]"
-                : "bg-[#0c1322] text-[#94a3b8] border border-sky-400/15 hover:text-white hover:border-sky-400/40"
-            }`}
-          >
-            Semua Stack ({totalCount})
-          </button>
-
+      {/* Category Filter Pills */}
+      <Reveal delay={50}>
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar sm:flex-wrap pb-2 sm:pb-0 mb-6">
           {skills.categories.map((cat) => (
             <button
               key={cat.key}
+              type="button"
               onClick={() => setSelected(cat.key)}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-[transform,background-color,color,box-shadow,border-color] duration-200 active:scale-95 ${
+              className={`shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors ${
                 selected === cat.key
-                  ? "bg-[#2563eb] text-white shadow-[0_8px_24px_rgba(37,99,235,0.5)]"
-                  : "bg-[#0c1322] text-[#94a3b8] border border-sky-400/15 hover:text-white hover:border-sky-400/40"
+                  ? "bg-[#2563eb] text-white"
+                  : "bg-[#0c1322] text-[#94a3b8] border border-white/10 hover:text-white"
               }`}
             >
               {cat.label} ({cat.items.length})
             </button>
           ))}
+
+          <button
+            type="button"
+            onClick={() => setSelected("all")}
+            className={`shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors ${
+              selected === "all"
+                ? "bg-[#2563eb] text-white"
+                : "bg-[#0c1322] text-[#94a3b8] border border-white/10 hover:text-white"
+            }`}
+          >
+            Semua ({totalCount})
+          </button>
         </div>
       </Reveal>
 
-      {/* Tech Stack Groups with Cursor Spotlight + Interactive Skill Chips */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {/* Tech Stack Groups */}
+      <div
+        className={`grid grid-cols-1 ${
+          visibleCategories.length > 1 ? "md:grid-cols-2" : ""
+        } gap-5`}
+      >
         {visibleCategories.map((cat, idx) => {
           const Icon = categoryIcons[cat.key] || Terminal;
           return (
-            <Reveal key={cat.key} delay={idx * 80}>
-              <SpotlightCard className="rounded-2xl p-7 h-full">
-                <div className="flex items-center justify-between mb-6">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#2563eb]/15 border border-sky-400/25 flex items-center justify-center text-[#38bdf8]">
-                      <Icon className="w-5 h-5" />
+            <Reveal key={cat.key} delay={idx * 60}>
+              <SpotlightCard className="rounded-2xl p-5 sm:p-6 h-full">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-9 h-9 rounded-lg bg-[#2563eb]/15 border border-sky-400/25 flex items-center justify-center text-[#38bdf8]">
+                      <Icon className="w-4 h-4" />
                     </div>
-                    <h3 className="font-sans text-lg font-bold text-white">
+                    <h3 className="font-sans text-base sm:text-lg font-bold text-white">
                       {cat.label}
                     </h3>
                   </div>
@@ -109,7 +121,7 @@ const Skills = ({ skills }) => {
                   </span>
                 </div>
 
-                <div className="flex flex-wrap gap-2.5">
+                <div className="flex flex-wrap gap-2">
                   {cat.items.map((tech) => {
                     const isPicked = highlightedSkill === tech.name;
                     return (
@@ -119,24 +131,18 @@ const Skills = ({ skills }) => {
                         onClick={() =>
                           setHighlightedSkill(isPicked ? null : tech.name)
                         }
-                        className={`group/chip inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border transition-[transform,background-color,border-color,box-shadow] duration-200 hover:-translate-y-1 active:scale-95 ${
+                        className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border transition-[transform,background-color,border-color] duration-150 hover:-translate-y-0.5 active:scale-95 ${
                           isPicked
-                            ? "bg-[#2563eb]/25 border-[#38bdf8] shadow-[0_0_20px_rgba(56,189,248,0.35)]"
-                            : "bg-[#070d1a] border-sky-400/15 hover:border-[#38bdf8]/60 hover:bg-[#0c1830]"
+                            ? "bg-[#2563eb]/20 border-[#38bdf8]"
+                            : "bg-[#070d1a] border-white/10 hover:border-sky-400/50"
                         }`}
                       >
-                        <span
-                          className={`w-1.5 h-1.5 rounded-full transition-transform duration-200 ${
-                            isPicked
-                              ? "bg-[#38bdf8] scale-125 shadow-[0_0_8px_#38bdf8]"
-                              : "bg-[#38bdf8] group-hover/chip:scale-125"
-                          }`}
-                        />
-                        <span className="text-sm font-semibold text-white">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8]" />
+                        <span className="text-xs sm:text-sm font-semibold text-white">
                           {tech.name}
                         </span>
                         {tech.tag && (
-                          <span className="text-[11px] text-[#94a3b8] group-hover/chip:text-[#bae6fd] transition-colors">
+                          <span className="text-xs text-[#94a3b8]">
                             {tech.tag}
                           </span>
                         )}

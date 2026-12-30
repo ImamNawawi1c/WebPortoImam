@@ -124,6 +124,15 @@
   );
 }
 
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* Staggered Popup Animation for Hero Name Letters */
 @keyframes letterPopIn {
   0% {

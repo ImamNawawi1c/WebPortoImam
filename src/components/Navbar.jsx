@@ -15,11 +15,11 @@ const Navbar = ({ data, onOpenContact }) => {
 
   const navItems = [
     { id: "home", label: "Home", show: true },
+    { id: "portfolio", label: "Proyek", show: sections.portfolio },
+    { id: "resume", label: "Pengalaman", show: sections.resume },
+    { id: "ethical-hacking", label: "Security Labs", show: sections.ethicalHacking },
     { id: "features", label: "Tentang", show: sections.features },
     { id: "skills", label: "Keahlian", show: sections.skills },
-    { id: "ethical-hacking", label: "Security Labs", show: sections.ethicalHacking },
-    { id: "resume", label: "Pengalaman", show: sections.resume },
-    { id: "portfolio", label: "Proyek", show: sections.portfolio },
   ].filter((item) => item.show);
 
   useEffect(() => {

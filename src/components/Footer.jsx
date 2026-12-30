@@ -19,11 +19,11 @@ const Footer = ({ data, onOpenContact }) => {
 
   const quickLinks = [
     { label: "Home", href: "#home", show: true },
+    { label: "Proyek", href: "#portfolio", show: sections.portfolio },
+    { label: "Pengalaman & Prestasi", href: "#resume", show: sections.resume },
+    { label: "Security Labs", href: "#ethical-hacking", show: sections.ethicalHacking },
     { label: "Tentang", href: "#features", show: sections.features },
     { label: "Keahlian", href: "#skills", show: sections.skills },
-    { label: "Security Labs", href: "#ethical-hacking", show: sections.ethicalHacking },
-    { label: "Pengalaman", href: "#resume", show: sections.resume },
-    { label: "Proyek", href: "#portfolio", show: sections.portfolio },
   ].filter((l) => l.show);
 
   const socials = [
@@ -34,8 +34,8 @@ const Footer = ({ data, onOpenContact }) => {
 
   return (
     <>
-      <footer className="max-w-6xl mx-auto px-5 sm:px-8 pt-16 pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+      <footer className="max-w-6xl mx-auto px-5 sm:px-8 pt-12 pb-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 pb-10 border-b border-white/10">
           {/* Brand */}
           <div className="md:col-span-5">
             <a href="#home" className="inline-flex items-center gap-3 mb-4">

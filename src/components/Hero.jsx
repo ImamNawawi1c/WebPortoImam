@@ -37,7 +37,7 @@ const Hero = ({ profile, onOpenContact }) => {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-[#060a13] bg-cyber-grid pt-28 pb-20 px-5 sm:px-8"
+      className="relative min-h-[88vh] sm:min-h-screen flex flex-col items-center justify-center overflow-hidden bg-[#060a13] bg-cyber-grid pt-24 pb-12 sm:pt-28 sm:pb-16 px-5 sm:px-8"
     >
       {/* Interactive 3D Moving Particle Sphere Background */}
       <ParticleSphere3D />
@@ -58,7 +58,7 @@ const Hero = ({ profile, onOpenContact }) => {
 
         {/* Large Interactive 3D Portrait Centerpiece */}
         <div
-          className="hero-rise relative mt-10 sm:mt-12 w-full max-w-[330px] sm:max-w-[380px] md:max-w-[410px]"
+          className="hero-rise relative mt-7 sm:mt-10 w-full max-w-[270px] sm:max-w-[360px] md:max-w-[390px]"
           style={{ animationDelay: "780ms", perspective: "1100px" }}
         >
           {/* Floating Left Badge (Blue Cyber Security tag) */}
@@ -123,7 +123,7 @@ const Hero = ({ profile, onOpenContact }) => {
               />
 
               {/* Subtle bottom gradient for clean caption overlay */}
-              <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#060a13]/90 via-[#060a13]/40 to-transparent flex items-end justify-between p-4 sm:p-5">
+              <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#060a13]/90 via-[#060a13]/40 to-transparent flex items-end justify-between p-4">
                 <div className="text-left">
                   <p className="text-xs font-mono text-[#38bdf8]">
                     {profile.campusShort}
@@ -132,10 +132,6 @@ const Hero = ({ profile, onOpenContact }) => {
                     {profile.currentStatus}
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-sky-200 bg-[#2563eb]/35 border border-sky-400/30 backdrop-blur-md px-2.5 py-1 rounded-full">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8] animate-pulse" />
-                  Active
-                </span>
               </div>
             </div>
           </div>

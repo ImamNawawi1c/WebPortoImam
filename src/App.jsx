@@ -2,11 +2,11 @@ import React, { useState } from "react";
 import { portfolioData } from "./data/portfolioData";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import Portfolio from "./components/Portfolio";
+import Resume from "./components/Resume";
+import EthicalHackingLabs from "./components/EthicalHackingLabs";
 import Features from "./components/Features";
 import Skills from "./components/Skills";
-import EthicalHackingLabs from "./components/EthicalHackingLabs";
-import Resume from "./components/Resume";
-import Portfolio from "./components/Portfolio";
 import ContactModal from "./components/ContactModal";
 import Footer from "./components/Footer";
 
@@ -37,6 +37,31 @@ function App() {
           onOpenContact={handleOpenContact}
         />
 
+        {/* Priority 1: Proyek Pilihan */}
+        {sections.portfolio && (
+          <>
+            <Divider />
+            <Portfolio portfolio={portfolioData.portfolio} />
+          </>
+        )}
+
+        {/* Priority 2: Pengalaman, Pendidikan & Prestasi */}
+        {sections.resume && (
+          <>
+            <Divider />
+            <Resume resume={portfolioData.resume} />
+          </>
+        )}
+
+        {/* Priority 3: Ethical Hacking Labs (19 Materi) */}
+        {sections.ethicalHacking && (
+          <>
+            <Divider />
+            <EthicalHackingLabs data={portfolioData.ethicalHacking} />
+          </>
+        )}
+
+        {/* Priority 4: Tentang & Bidang Keahlian */}
         {sections.features && (
           <>
             <Divider />
@@ -47,31 +72,11 @@ function App() {
           </>
         )}
 
+        {/* Priority 5: Keahlian & Teknologi (GitHub Stack) */}
         {sections.skills && (
           <>
             <Divider />
             <Skills skills={portfolioData.skills} />
-          </>
-        )}
-
-        {sections.ethicalHacking && (
-          <>
-            <Divider />
-            <EthicalHackingLabs data={portfolioData.ethicalHacking} />
-          </>
-        )}
-
-        {sections.resume && (
-          <>
-            <Divider />
-            <Resume resume={portfolioData.resume} />
-          </>
-        )}
-
-        {sections.portfolio && (
-          <>
-            <Divider />
-            <Portfolio portfolio={portfolioData.portfolio} />
           </>
         )}
 
