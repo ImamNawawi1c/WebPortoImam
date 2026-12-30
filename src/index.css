@@ -1,0 +1,241 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #060a13;
+    color: #e2e8f0;
+  }
+
+  body {
+    background-color: #060a13;
+    color: #e2e8f0;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0, "clig" 0;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 9px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #050811;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1d2d4a;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2563eb;
+  }
+}
+
+/* Subtle architectural cyber grid */
+.bg-cyber-grid {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Iconic Blue Glass Surfaces */
+.glass-panel {
+  background: linear-gradient(
+    160deg,
+    rgba(15, 25, 46, 0.82) 0%,
+    rgba(9, 15, 29, 0.92) 100%
+  );
+  border: 1px solid rgba(56, 189, 248, 0.14);
+  box-shadow:
+    0 20px 50px -20px rgba(2, 6, 23, 0.85),
+    inset 0 1px 0 rgba(148, 197, 255, 0.08);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    box-shadow 240ms ease;
+}
+
+.glass-panel:hover {
+  border-color: rgba(56, 189, 248, 0.35);
+  box-shadow:
+    0 24px 60px -20px rgba(37, 99, 235, 0.28),
+    inset 0 1px 0 rgba(148, 197, 255, 0.14);
+}
+
+.blue-cta {
+  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+  box-shadow:
+    0 10px 30px -6px rgba(37, 99, 235, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms ease,
+    filter 180ms ease;
+  touch-action: manipulation;
+}
+
+.blue-cta:hover {
+  filter: brightness(1.08);
+  box-shadow:
+    0 14px 36px -4px rgba(14, 165, 233, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transform: translateY(-2px);
+}
+
+.blue-cta:active {
+  transform: scale(0.97);
+}
+
+.glass-cta {
+  background: rgba(12, 19, 34, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  backdrop-filter: blur(12px);
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+  touch-action: manipulation;
+}
+
+.glass-cta:hover {
+  border-color: rgba(56, 189, 248, 0.6);
+  background: rgba(17, 28, 51, 0.9);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.glass-cta:active {
+  transform: scale(0.97);
+}
+
+.section-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(56, 189, 248, 0.22) 50%,
+    transparent 100%
+  );
+}
+
+/* Staggered Popup Animation for Hero Name Letters */
+@keyframes letterPopIn {
+  0% {
+    opacity: 0;
+    transform: translateY(34px) scale(0.68);
+    filter: blur(4px);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1.06);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.letter-pop {
+  display: inline-block;
+  opacity: 0;
+  animation: letterPopIn 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Continuous living wave across each letter */
+@keyframes letterWave {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0) rotate(0deg);
+  }
+  30% {
+    transform: translate3d(0, -7px, 0) rotate(-1.6deg);
+  }
+  65% {
+    transform: translate3d(0, 3px, 0) rotate(1.2deg);
+  }
+}
+
+.letter-wave {
+  animation: letterWave 3.2s ease-in-out infinite;
+}
+
+/* Elastic click/tap pop bounce */
+@keyframes letterClickPop {
+  0% {
+    transform: translate3d(0, -14px, 0) scale(1.25, 0.85) rotate(-6deg);
+  }
+  40% {
+    transform: translate3d(0, -24px, 0) scale(0.92, 1.22) rotate(8deg);
+  }
+  70% {
+    transform: translate3d(0, -4px, 0) scale(1.08, 0.94) rotate(-3deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+.letter-click-pop {
+  animation: letterClickPop 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hero editorial subtitle + portrait entrance */
+@keyframes heroRise {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hero-rise {
+  opacity: 0;
+  animation: heroRise 640ms cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+/* Subtle float for portrait pills */
+@keyframes badgeFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.badge-float {
+  animation: badgeFloat 4.8s ease-in-out infinite;
+}
+
+.badge-float-delayed {
+  animation: badgeFloat 5.4s ease-in-out 1.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter-pop,
+  .hero-rise {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+  }
+
+  .badge-float,
+  .badge-float-delayed,
+  .letter-wave,
+  .letter-click-pop {
+    animation: none !important;
+  }
+}
