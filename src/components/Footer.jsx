@@ -10,12 +10,26 @@ import {
 const Footer = ({ data, onOpenContact }) => {
   const { profile, sections, footer } = data;
   const [showTop, setShowTop] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
-    const onScroll = () => setShowTop(window.scrollY > 360);
+    const onScroll = () => {
+      const y = window.scrollY;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
+      setScrollProgress(progress);
+      setShowTop(y > 300);
+    };
+
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const quickLinks = [
     { label: "Home", href: "#home", show: true },
@@ -32,8 +46,24 @@ const Footer = ({ data, onOpenContact }) => {
     { href: profile.socials.linkedin, icon: LinkedinIcon, label: "LinkedIn" },
   ].filter((s) => Boolean(s.href));
 
+  // SVG ring metrics for Back-to-Top button
+  const ringRadius = 20;
+  const ringCircumference = 2 * Math.PI * ringRadius;
+  const ringOffset = ringCircumference * (1 - scrollProgress);
+
   return (
     <>
+      {/* Subtle 2px top scroll progress bar (web & mobile) */}
+      <div
+        aria-hidden="true"
+        className="fixed top-0 left-0 right-0 z-50 h-[2px] bg-transparent pointer-events-none"
+      >
+        <div
+          className="h-full bg-gradient-to-r from-[#2563eb] to-[#38bdf8] origin-left"
+          style={{ transform: `scaleX(${scrollProgress})` }}
+        />
+      </div>
+
       <footer className="max-w-6xl mx-auto px-5 sm:px-8 pt-12 pb-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 pb-10 border-b border-white/10">
           {/* Brand */}
@@ -119,17 +149,43 @@ const Footer = ({ data, onOpenContact }) => {
         </p>
       </footer>
 
-      {/* Back to top */}
+      {/* Back to Top Button with Live Scroll Progress Ring (Web & Mobile) */}
       <button
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        type="button"
+        onClick={scrollToTop}
         aria-label="Kembali ke atas"
-        className={`fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full blue-cta text-white flex items-center justify-center transition-[opacity,transform] duration-300 ${
+        className={`fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 w-12 h-12 rounded-full bg-[#0a1326]/90 backdrop-blur-md text-white shadow-[0_10px_28px_rgba(2,6,23,0.85)] flex items-center justify-center transition-[opacity,transform] duration-250 active:scale-95 ${
           showTop
             ? "opacity-100 translate-y-0"
             : "opacity-0 translate-y-4 pointer-events-none"
         }`}
       >
-        <ArrowUp className="w-5 h-5" />
+        <svg
+          className="absolute inset-0 w-12 h-12 -rotate-90"
+          viewBox="0 0 48 48"
+          aria-hidden="true"
+        >
+          <circle
+            cx="24"
+            cy="24"
+            r={ringRadius}
+            fill="none"
+            stroke="rgba(148, 163, 184, 0.2)"
+            strokeWidth="2.5"
+          />
+          <circle
+            cx="24"
+            cy="24"
+            r={ringRadius}
+            fill="none"
+            stroke="#38bdf8"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeDasharray={ringCircumference}
+            strokeDashoffset={ringOffset}
+          />
+        </svg>
+        <ArrowUp className="w-4 h-4 text-[#38bdf8] relative z-10" />
       </button>
     </>
   );
