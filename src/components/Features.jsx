@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef, useState } from "react";
 import {
   CheckCircle2,
   Code2,
@@ -9,7 +9,6 @@ import {
   Shield,
 } from "lucide-react";
 import Reveal from "./Reveal";
-import SpotlightCard from "./SpotlightCard";
 
 const iconMap = {
   shield: Shield,
@@ -18,6 +17,59 @@ const iconMap = {
   cpu: Cpu,
   database: Database,
   globe: Globe,
+};
+
+const OpenSpotlightColumn = ({ children }) => {
+  const ref = useRef(null);
+  const [spot, setSpot] = useState({ x: 50, y: 20, hovering: false });
+
+  const handleMouseMove = (e) => {
+    const el = ref.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    setSpot({
+      x: ((e.clientX - rect.left) / rect.width) * 100,
+      y: ((e.clientY - rect.top) / rect.height) * 100,
+      hovering: true,
+    });
+  };
+
+  const handleMouseLeave = () => {
+    setSpot((prev) => ({ ...prev, hovering: false }));
+  };
+
+  return (
+    <article
+      ref={ref}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="group relative overflow-hidden border-t border-white/15 pt-6 pb-4 px-3 -mx-3 rounded-xl h-full flex flex-col justify-between"
+    >
+      {/* Top hairline light beam following cursor X */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] transition-opacity duration-300"
+        style={{
+          opacity: spot.hovering ? 1 : 0,
+          background: `radial-gradient(240px circle at ${spot.x}% 0%, rgba(56, 189, 248, 0.95), transparent 75%)`,
+        }}
+      />
+
+      {/* Borderless ambient radial blue glow following cursor */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+        style={{
+          opacity: spot.hovering ? 1 : 0,
+          background: `radial-gradient(320px circle at ${spot.x}% ${spot.y}%, rgba(56, 189, 248, 0.14), rgba(37, 99, 235, 0.06) 45%, transparent 72%)`,
+        }}
+      />
+
+      <div className="relative z-10 h-full flex flex-col justify-between">
+        {children}
+      </div>
+    </article>
+  );
 };
 
 const Features = ({ features, profile }) => {
@@ -30,7 +82,7 @@ const Features = ({ features, profile }) => {
     >
       {/* Bio & Intro */}
       <Reveal>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-end mb-8 sm:mb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-end mb-10 sm:mb-12">
           <div className="lg:col-span-5">
             <p className="text-xs font-mono text-[#38bdf8] mb-2">
               {features.subtitle}
@@ -55,26 +107,27 @@ const Features = ({ features, profile }) => {
         </div>
       </Reveal>
 
-      {/* Mobile: Horizontal Swipe | Desktop (md+): 3-Column Grid (no redundant extra box below) */}
-      <div className="flex md:grid md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-5 px-5 md:mx-0 md:px-0 pb-2 md:pb-0">
+      {/* Open Editorial Columns with Borderless Cursor Spotlight */}
+      <div className="flex md:grid md:grid-cols-3 gap-6 md:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-5 px-5 md:mx-0 md:px-0 pb-2 md:pb-0">
         {items.map((item, idx) => {
           const IconComponent = iconMap[item.icon] || Code2;
 
           return (
             <div
               key={item.id}
-              className="w-[82vw] max-w-[320px] shrink-0 snap-center md:w-auto md:max-w-none"
+              className="w-[82vw] max-w-[310px] shrink-0 snap-center md:w-auto md:max-w-none"
             >
               <Reveal delay={idx * 70} className="h-full">
-                <SpotlightCard className="group rounded-2xl p-6 h-full flex flex-col justify-between">
+                <OpenSpotlightColumn>
                   <div>
-                    <div className="w-10 h-10 rounded-xl bg-[#2563eb]/15 border border-sky-400/25 text-[#38bdf8] flex items-center justify-center mb-5 group-hover:bg-[#2563eb] group-hover:text-white transition-colors">
-                      <IconComponent className="w-5 h-5 stroke-[1.7]" />
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="w-9 h-9 rounded-lg bg-[#2563eb]/15 border border-sky-400/25 text-[#38bdf8] flex items-center justify-center shrink-0 group-hover:bg-[#2563eb] group-hover:text-white transition-colors">
+                        <IconComponent className="w-4 h-4 stroke-[1.8]" />
+                      </div>
+                      <h3 className="font-sans text-lg sm:text-xl font-bold text-white group-hover:text-[#38bdf8] transition-colors">
+                        {item.title}
+                      </h3>
                     </div>
-
-                    <h3 className="font-sans text-lg sm:text-xl font-bold text-white mb-2.5 group-hover:text-[#38bdf8] transition-colors">
-                      {item.title}
-                    </h3>
 
                     <p className="text-[#94a3b8] text-sm leading-6">
                       {item.description}
@@ -94,7 +147,7 @@ const Features = ({ features, profile }) => {
                       ))}
                     </ul>
                   )}
-                </SpotlightCard>
+                </OpenSpotlightColumn>
               </Reveal>
             </div>
           );

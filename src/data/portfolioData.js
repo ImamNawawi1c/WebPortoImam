@@ -466,12 +466,28 @@ export const portfolioData = {
     ],
   },
 
-  // Proyek Pilihan (Gaya kartu dengan preview screenshot besar + badge kategori + tahun)
+  // Featured Projects (3 proyek utama tampil default, sisanya via tombol "Lihat Proyek Lainnya")
   portfolio: {
-    subtitle: "Karya & Eksplorasi",
-    title: "Proyek Pilihan",
+    subtitle: "Karya & Implementasi",
+    title: "Featured Projects",
     githubUrl: "https://github.com/ImamNawawi1c?tab=repositories",
     items: [
+      {
+        id: "paradoks-mesuji",
+        title: "Paradoks Mesuji",
+        badge: "Finalis Nasional",
+        badgeTone: "indigo",
+        year: "Des 2026",
+        mockupType: "datascience",
+        image: "/images/paradoks-mesuji-cover.svg",
+        shortDescription:
+          "Dashboard interaktif ketimpangan pendidikan 15 kab/kota Lampung berbasis data BPS 2015–2026 & K-Means clustering.",
+        description:
+          "Paradoks Mesuji adalah dashboard analitik & cerita data interaktif karya Tim KomitPNL (Finalis AI & Coding Dashboard Challenge — Festival & Expo Sains Data Nasional 2026). Menganalisis paradoks Kabupaten Mesuji yang memiliki angka kemiskinan terendah di Lampung namun capaian pendidikan (RLS, HLS, IPM) tertinggal, menggunakan pipeline Python (korelasi Spearman & K-Means 8 variabel z-score) dan visualisasi Apache ECharts di atas Next.js.",
+        techStack: ["Next.js", "TypeScript", "Python", "Apache ECharts"],
+        repoUrl: "",
+        liveUrl: "https://amirullah310.github.io/paradoks-mesuji/",
+      },
       {
         id: "dompetku",
         title: "DompetKu",
@@ -526,7 +542,6 @@ export const portfolioData = {
         badgeTone: "indigo",
         year: "Des 2026",
         mockupType: "ecommerce",
-        // Ganti menjadi "/images/tabah-elektronik.png" setelah kamu taruh fotonya di public/images/
         image: "",
         shortDescription:
           "Web app katalog stok barang elektronik real-time, integrasi pesanan WhatsApp, panel admin, dan buku kas harian.",

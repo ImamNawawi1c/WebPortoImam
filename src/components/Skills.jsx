@@ -1,8 +1,7 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { ArrowUpRight, Database, Layers, Shield, Terminal } from "lucide-react";
 import { GithubIcon } from "./Icons";
 import Reveal from "./Reveal";
-import SpotlightCard from "./SpotlightCard";
 
 const categoryIcons = {
   cybersecurity: Shield,
@@ -11,8 +10,58 @@ const categoryIcons = {
   databases: Database,
 };
 
+const OpenSkillBlock = ({ children }) => {
+  const ref = useRef(null);
+  const [spot, setSpot] = useState({ x: 50, y: 20, hovering: false });
+
+  const handleMouseMove = (e) => {
+    const el = ref.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    setSpot({
+      x: ((e.clientX - rect.left) / rect.width) * 100,
+      y: ((e.clientY - rect.top) / rect.height) * 100,
+      hovering: true,
+    });
+  };
+
+  const handleMouseLeave = () => {
+    setSpot((prev) => ({ ...prev, hovering: false }));
+  };
+
+  return (
+    <div
+      ref={ref}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="relative overflow-hidden border-t border-white/10 pt-5 pb-4 px-3 -mx-3 rounded-xl"
+    >
+      {/* Top hairline light beam following cursor X */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] transition-opacity duration-300"
+        style={{
+          opacity: spot.hovering ? 1 : 0,
+          background: `radial-gradient(260px circle at ${spot.x}% 0%, rgba(56, 189, 248, 0.9), transparent 75%)`,
+        }}
+      />
+
+      {/* Soft borderless ambient glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+        style={{
+          opacity: spot.hovering ? 1 : 0,
+          background: `radial-gradient(360px circle at ${spot.x}% ${spot.y}%, rgba(56, 189, 248, 0.11), rgba(37, 99, 235, 0.05) 45%, transparent 72%)`,
+        }}
+      />
+
+      <div className="relative z-10">{children}</div>
+    </div>
+  );
+};
+
 const Skills = ({ skills }) => {
-  // Default to first category ("cybersecurity") so mobile/desktop stays compact & scannable
   const [selected, setSelected] = useState(
     skills.categories[0]?.key || "cybersecurity"
   );
@@ -66,7 +115,7 @@ const Skills = ({ skills }) => {
 
       {/* Category Filter Pills */}
       <Reveal delay={50}>
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar sm:flex-wrap pb-2 sm:pb-0 mb-6">
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar sm:flex-wrap pb-2 sm:pb-0 mb-8">
           {skills.categories.map((cat) => (
             <button
               key={cat.key}
@@ -96,23 +145,21 @@ const Skills = ({ skills }) => {
         </div>
       </Reveal>
 
-      {/* Tech Stack Groups */}
+      {/* Open Tech Stack Rows with Borderless Cursor Spotlight */}
       <div
         className={`grid grid-cols-1 ${
-          visibleCategories.length > 1 ? "md:grid-cols-2" : ""
-        } gap-5`}
+          visibleCategories.length > 1 ? "md:grid-cols-2 gap-8" : "gap-6"
+        }`}
       >
         {visibleCategories.map((cat, idx) => {
           const Icon = categoryIcons[cat.key] || Terminal;
           return (
-            <Reveal key={cat.key} delay={idx * 60}>
-              <SpotlightCard className="rounded-2xl p-5 sm:p-6 h-full">
+            <Reveal key={cat.key} delay={idx * 50}>
+              <OpenSkillBlock>
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-9 h-9 rounded-lg bg-[#2563eb]/15 border border-sky-400/25 flex items-center justify-center text-[#38bdf8]">
-                      <Icon className="w-4 h-4" />
-                    </div>
-                    <h3 className="font-sans text-base sm:text-lg font-bold text-white">
+                    <Icon className="w-4 h-4 text-[#38bdf8]" />
+                    <h3 className="font-sans text-sm sm:text-base font-bold text-white">
                       {cat.label}
                     </h3>
                   </div>
@@ -131,10 +178,10 @@ const Skills = ({ skills }) => {
                         onClick={() =>
                           setHighlightedSkill(isPicked ? null : tech.name)
                         }
-                        className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border transition-[transform,background-color,border-color] duration-150 hover:-translate-y-0.5 active:scale-95 ${
+                        className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border transition-[transform,background-color,border-color] duration-150 hover:-translate-y-0.5 active:scale-95 ${
                           isPicked
                             ? "bg-[#2563eb]/20 border-[#38bdf8]"
-                            : "bg-[#070d1a] border-white/10 hover:border-sky-400/50"
+                            : "bg-[#0c1322]/90 border-white/10 hover:border-sky-400/50"
                         }`}
                       >
                         <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8]" />
@@ -150,7 +197,7 @@ const Skills = ({ skills }) => {
                     );
                   })}
                 </div>
-              </SpotlightCard>
+              </OpenSkillBlock>
             </Reveal>
           );
         })}

@@ -2,8 +2,10 @@ import React, { useRef, useState } from "react";
 import {
   ArrowUpRight,
   Award,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
+  ChevronUp,
   ExternalLink,
   ImagePlus,
   Leaf,
@@ -22,6 +24,7 @@ const badgeStyles = {
 };
 
 const badgeIcons = {
+  datascience: Award,
   finance: Wallet,
   agritech: Leaf,
   ecommerce: ShoppingBag,
@@ -66,12 +69,17 @@ const ProjectPreview = ({ item }) => {
   );
 };
 
+const FEATURED_LIMIT = 3;
+
 const Portfolio = ({ portfolio }) => {
   const [selectedProject, setSelectedProject] = useState(null);
   const [galleryIdx, setGalleryIdx] = useState(0);
   const [activeSlide, setActiveSlide] = useState(0);
+  const [showAll, setShowAll] = useState(false);
   const trackRef = useRef(null);
   const items = portfolio.items || [];
+  const featuredItems = items.slice(0, FEATURED_LIMIT);
+  const extraItems = items.slice(FEATURED_LIMIT);
 
   const openProject = (item) => {
     setSelectedProject(item);
@@ -80,10 +88,82 @@ const Portfolio = ({ portfolio }) => {
 
   const handleTrackScroll = () => {
     const el = trackRef.current;
-    if (!el || items.length === 0) return;
-    const cardWidth = el.scrollWidth / items.length;
+    if (!el || featuredItems.length === 0) return;
+    const cardWidth = el.scrollWidth / featuredItems.length;
     const idx = Math.round(el.scrollLeft / cardWidth);
-    setActiveSlide(Math.max(0, Math.min(items.length - 1, idx)));
+    setActiveSlide(Math.max(0, Math.min(featuredItems.length - 1, idx)));
+  };
+
+  const renderProjectCard = (item, idx) => {
+    const BadgeIcon = badgeIcons[item.mockupType] || Award;
+    const badgeClass = badgeStyles[item.badgeTone] || badgeStyles.cobalt;
+
+    return (
+      <Reveal delay={idx * 70} className="h-full">
+        <SpotlightCard
+          onClick={() => openProject(item)}
+          className="group rounded-2xl overflow-hidden cursor-pointer h-full flex flex-col"
+        >
+          {/* Full-Bleed Top Preview */}
+          <div className="relative h-48 sm:h-56 w-full overflow-hidden border-b border-white/10 bg-[#081020]">
+            <ProjectPreview item={item} />
+
+            {item.badge && (
+              <span
+                className={`absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold ${badgeClass}`}
+              >
+                <BadgeIcon className="w-3.5 h-3.5" />
+                <span>{item.badge}</span>
+              </span>
+            )}
+
+            {item.year && (
+              <span className="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full text-xs font-mono text-white/95 bg-[#060a13]/75 backdrop-blur-md border border-white/15">
+                {item.year}
+              </span>
+            )}
+          </div>
+
+          {/* Card Info */}
+          <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div className="flex items-start justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  {item.logo && (
+                    <img
+                      src={item.logo}
+                      alt={`Logo ${item.title}`}
+                      className="w-7 h-7 rounded-lg object-cover border border-sky-400/30 shrink-0"
+                    />
+                  )}
+                  <h3 className="font-sans text-lg sm:text-xl font-bold text-white tracking-tight group-hover:text-[#38bdf8] transition-colors">
+                    {item.title}
+                  </h3>
+                </div>
+                <ArrowUpRight className="w-4 h-4 shrink-0 mt-1 text-[#64748b] group-hover:text-[#38bdf8] transition-colors" />
+              </div>
+
+              <p className="text-sm text-[#94a3b8] leading-6 mt-2">
+                {item.shortDescription || item.description}
+              </p>
+            </div>
+
+            {item.techStack && item.techStack.length > 0 && (
+              <div className="flex flex-wrap gap-1.5 mt-4 pt-3.5 border-t border-white/10">
+                {item.techStack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="text-xs text-[#cbd5e1] bg-[#070d1a] border border-white/10 px-2.5 py-0.5 rounded-md"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        </SpotlightCard>
+      </Reveal>
+    );
   };
 
   const scrollToSlide = (idx) => {
@@ -144,93 +224,24 @@ const Portfolio = ({ portfolio }) => {
         onScroll={handleTrackScroll}
         className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-7 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-5 px-5 md:mx-0 md:px-0 pb-2 md:pb-0"
       >
-        {items.map((item, idx) => {
-          const BadgeIcon = badgeIcons[item.mockupType] || Award;
-          const badgeClass =
-            badgeStyles[item.badgeTone] || badgeStyles.cobalt;
-
-          return (
-            <div
-              key={item.id}
-              className="w-[84vw] max-w-[340px] shrink-0 snap-center md:w-auto md:max-w-none"
-            >
-              <Reveal delay={idx * 70} className="h-full">
-                <SpotlightCard
-                  onClick={() => openProject(item)}
-                  className="group rounded-2xl overflow-hidden cursor-pointer h-full flex flex-col"
-                >
-                  {/* Full-Bleed Top Preview */}
-                  <div className="relative h-48 sm:h-56 w-full overflow-hidden border-b border-white/10 bg-[#081020]">
-                    <ProjectPreview item={item} />
-
-                    {item.badge && (
-                      <span
-                        className={`absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold ${badgeClass}`}
-                      >
-                        <BadgeIcon className="w-3.5 h-3.5" />
-                        <span>{item.badge}</span>
-                      </span>
-                    )}
-
-                    {item.year && (
-                      <span className="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full text-xs font-mono text-white/95 bg-[#060a13]/75 backdrop-blur-md border border-white/15">
-                        {item.year}
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Card Info */}
-                  <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="flex items-center gap-2.5">
-                          {item.logo && (
-                            <img
-                              src={item.logo}
-                              alt={`Logo ${item.title}`}
-                              className="w-7 h-7 rounded-lg object-cover border border-sky-400/30 shrink-0"
-                            />
-                          )}
-                          <h3 className="font-sans text-lg sm:text-xl font-bold text-white tracking-tight group-hover:text-[#38bdf8] transition-colors">
-                            {item.title}
-                          </h3>
-                        </div>
-                        <ArrowUpRight className="w-4 h-4 shrink-0 mt-1 text-[#64748b] group-hover:text-[#38bdf8] transition-colors" />
-                      </div>
-
-                      <p className="text-sm text-[#94a3b8] leading-6 mt-2">
-                        {item.shortDescription || item.description}
-                      </p>
-                    </div>
-
-                    {item.techStack && item.techStack.length > 0 && (
-                      <div className="flex flex-wrap gap-1.5 mt-4 pt-3.5 border-t border-white/10">
-                        {item.techStack.map((tech) => (
-                          <span
-                            key={tech}
-                            className="text-xs text-[#cbd5e1] bg-[#070d1a] border border-white/10 px-2.5 py-0.5 rounded-md"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </SpotlightCard>
-              </Reveal>
-            </div>
-          );
-        })}
+        {featuredItems.map((item, idx) => (
+          <div
+            key={item.id}
+            className="w-[84vw] max-w-[340px] shrink-0 snap-center md:w-auto md:max-w-none"
+          >
+            {renderProjectCard(item, idx)}
+          </div>
+        ))}
       </div>
 
       {/* Mobile Swipe Indicators */}
-      {items.length > 1 && (
+      {featuredItems.length > 1 && (
         <div className="flex md:hidden items-center justify-between mt-4">
           <span className="text-xs text-[#94a3b8]">
             Geser untuk proyek lainnya
           </span>
           <div className="flex items-center gap-1.5">
-            {items.map((item, idx) => (
+            {featuredItems.map((item, idx) => (
               <button
                 key={item.id}
                 type="button"
@@ -243,6 +254,40 @@ const Portfolio = ({ portfolio }) => {
                 }`}
               />
             ))}
+          </div>
+        </div>
+      )}
+
+      {/* Additional Projects (Expandable) */}
+      {extraItems.length > 0 && (
+        <div className="mt-7 sm:mt-9">
+          {showAll && (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-7 mb-7">
+              {extraItems.map((item, idx) => (
+                <div key={item.id}>{renderProjectCard(item, idx)}</div>
+              ))}
+            </div>
+          )}
+
+          <div className="flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              aria-expanded={showAll}
+              className="glass-cta inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium text-[#e2e8f0]"
+            >
+              {showAll ? (
+                <>
+                  <span>Tampilkan Lebih Sedikit</span>
+                  <ChevronUp className="w-4 h-4 text-[#38bdf8]" />
+                </>
+              ) : (
+                <>
+                  <span>Lihat Proyek Lainnya (+{extraItems.length})</span>
+                  <ChevronDown className="w-4 h-4 text-[#38bdf8]" />
+                </>
+              )}
+            </button>
           </div>
         </div>
       )}

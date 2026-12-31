@@ -294,8 +294,8 @@ const EthicalHackingLabs = ({ data }) => {
                   )}
                 </div>
 
-                {/* Right: Direct Google Drive Folder CTA (clean, no duplicate green banner) */}
-                <div className="lg:col-span-5 rounded-xl bg-[#070d1a]/85 border border-white/10 p-5 space-y-3.5">
+                {/* Right: Direct Google Drive Folder CTA (clean hairline divider, no nested box) */}
+                <div className="lg:col-span-5 pt-5 border-t border-white/10 lg:pt-0 lg:border-t-0 lg:border-l lg:border-white/10 lg:pl-7 space-y-3.5">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-mono text-[#38bdf8]">
                       Dokumentasi PDF
