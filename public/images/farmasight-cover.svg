@@ -1,0 +1,313 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="FarmaSight — AI Peringatan Dini Kekosongan Obat">
+  <defs>
+    <!-- Crisp clinical mint-white editorial backdrop (matching farmasight.css #f4f7f5) -->
+    <linearGradient id="fsBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f9fcfb" />
+      <stop offset="55%" stop-color="#f1f6f3" />
+      <stop offset="100%" stop-color="#e7f0eb" />
+    </linearGradient>
+
+    <!-- Subtle ambient teal glow top-right -->
+    <radialGradient id="fsAmbientTeal" cx="78%" cy="24%" r="48%">
+      <stop offset="0%" stop-color="#0f6e62" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#0f6e62" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Subtle BMKG sky-blue wash bottom-left -->
+    <radialGradient id="fsAmbientBlue" cx="20%" cy="82%" r="36%">
+      <stop offset="0%" stop-color="#1f4da8" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#1f4da8" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Architectural clinical dot grid -->
+    <pattern id="fsDotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#bdcfc7" fill-opacity="0.55" />
+    </pattern>
+
+    <!-- Studio elevation shadow for dashboard card -->
+    <filter id="fsCardShadow" x="-10%" y="-10%" width="124%" height="128%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#10302a" flood-opacity="0.11" />
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#10302a" flood-opacity="0.06" />
+    </filter>
+
+    <!-- Subtle shadow for KPI pill -->
+    <filter id="fsPillShadow" x="-15%" y="-20%" width="130%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#10302a" flood-opacity="0.08" />
+    </filter>
+
+    <!-- Clip for dashboard window -->
+    <clipPath id="fsWindowClip">
+      <rect x="562" y="148" width="532" height="504" rx="20" />
+    </clipPath>
+  </defs>
+
+  <!-- 1. Editorial Surface & Architectural Framing -->
+  <rect width="1280" height="720" fill="url(#fsBgGrad)" />
+  <rect width="1280" height="720" fill="url(#fsAmbientTeal)" />
+  <rect width="1280" height="720" fill="url(#fsAmbientBlue)" />
+  <rect width="1280" height="720" fill="url(#fsDotGrid)" />
+
+  <!-- Subtle architectural framing hairlines (marks 4:3 safe zone) -->
+  <line x1="0" y1="126" x2="1280" y2="126" stroke="#dce6e1" stroke-width="1" />
+  <line x1="168" y1="0" x2="168" y2="720" stroke="#dce6e1" stroke-width="1" stroke-dasharray="4 6" />
+  <line x1="1112" y1="0" x2="1112" y2="720" stroke="#dce6e1" stroke-width="1" stroke-dasharray="4 6" />
+
+  <!-- 2. Left Editorial Column (Safe Zone: x=188..540, y=164..645) -->
+  <g font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif">
+    <!-- Eyebrow Pill -->
+    <rect x="188" y="168" width="268" height="32" rx="16" fill="#ffffff" stroke="#d5e1db" stroke-width="1.2" />
+    <circle cx="206" cy="184" r="4.5" fill="#0f6e62" />
+    <text x="219" y="188.5" font-size="11.2" font-weight="700" letter-spacing="0.8" fill="#12372f">FINALIS TOP 10 · PLAY IT! POLINEMA</text>
+
+    <!-- Official FarmaSight Capsule-Eye Vector Logo + Wordmark -->
+    <g transform="translate(188, 224)">
+      <!-- Capsule-Eye Mark (diagonal -42 deg, faithful to official brand logo) -->
+      <g transform="translate(36, 44) rotate(-42)">
+        <!-- Bottom-left capsule half with sharp upward eye-flare -->
+        <path d="M -33,-16 L -12,-16 L -12,16 L -20,16 C -30,16 -36,9 -36,0 C -36,-7 -34,-12 -33,-16 Z" fill="#0e523c" />
+        <polygon points="-36,-1 -12,-34 -12,-14 -33,-14" fill="#0e523c" />
+        <!-- Central eye ring + bright teal pupil -->
+        <circle cx="3" cy="0" r="13.5" fill="#0e523c" />
+        <circle cx="3" cy="0" r="6.2" fill="#12a29c" />
+        <!-- Top-right capsule half -->
+        <path d="M 19,-16 L 26,-16 C 35,-16 42,-9 42,0 C 42,9 35,16 26,16 L 19,16 Z" fill="#0e523c" />
+      </g>
+      <!-- Wordmark -->
+      <text x="86" y="42" font-size="46" font-weight="800" letter-spacing="-1.6" fill="#0b7a75">Farma</text>
+      <text x="86" y="88" font-size="46" font-weight="800" letter-spacing="-1.6" fill="#10302a">Sight<tspan fill="#12a29c">.</tspan></text>
+    </g>
+
+    <!-- 4-Segment Clinical Accent Divider -->
+    <rect x="188" y="336" width="52" height="4" rx="2" fill="#10302a" />
+    <rect x="246" y="336" width="20" height="4" rx="2" fill="#0f6e62" />
+    <rect x="272" y="336" width="12" height="4" rx="2" fill="#1f4da8" />
+    <rect x="290" y="336" width="10" height="4" rx="2" fill="#b42318" />
+
+    <!-- Subtitle -->
+    <text x="188" y="374" font-size="16.5" font-weight="500" fill="#475c55">AI peringatan dini kekosongan obat</text>
+    <text x="188" y="399" font-size="16.5" font-weight="500" fill="#475c55">berbasis prediksi kebutuhan &amp; cuaca BMKG.</text>
+
+    <!-- Real Clinical Intelligence KPI Card -->
+    <g filter="url(#fsPillShadow)">
+      <rect x="188" y="432" width="346" height="134" rx="14" fill="#ffffff" stroke="#d8e3dd" stroke-width="1.2" />
+    </g>
+    <text x="208" y="458" font-size="11" font-weight="700" letter-spacing="0.8" fill="#5a6d66">AI STOCK INTELLIGENCE · FKTP</text>
+    <line x1="208" y1="470" x2="514" y2="470" stroke="#e9f0ec" stroke-width="1.2" />
+
+    <!-- KPI 1 -->
+    <text x="208" y="506" font-size="24" font-weight="800" fill="#0f6e62">14 Hr</text>
+    <text x="278" y="497" font-size="12" font-weight="700" fill="#10302a">Prediksi Stok</text>
+    <text x="278" y="513" font-size="10.8" font-weight="500" fill="#5a6d66">Skor risiko &amp; reorder</text>
+
+    <line x1="376" y1="482" x2="376" y2="532" stroke="#e9f0ec" stroke-width="1.2" />
+
+    <!-- KPI 2 -->
+    <text x="388" y="506" font-size="22" font-weight="800" fill="#1f4da8">BMKG</text>
+    <text x="456" y="497" font-size="12" font-weight="700" fill="#10302a">Cuaca</text>
+    <text x="456" y="513" font-size="10.8" font-weight="500" fill="#5a6d66">Sinyal dini</text>
+
+    <!-- Bottom micro note inside KPI card -->
+    <line x1="208" y1="536" x2="514" y2="536" stroke="#e9f0ec" stroke-width="1" />
+    <text x="208" y="554" font-size="11" font-weight="600" fill="#475c55">6 Modul · Asosiasi Obat · Backtest · PWA Offline</text>
+
+    <!-- Clean Stack & Team Pills -->
+    <g transform="translate(188, 592)">
+      <rect x="0" y="0" width="84" height="28" rx="8" fill="#e2ece7" />
+      <text x="42" y="18" text-anchor="middle" font-size="11.8" font-weight="600" fill="#12372f">Laravel 13</text>
+
+      <rect x="92" y="0" width="66" height="28" rx="8" fill="#e2ece7" />
+      <text x="125" y="18" text-anchor="middle" font-size="11.8" font-weight="600" fill="#12372f">React</text>
+
+      <rect x="166" y="0" width="76" height="28" rx="8" fill="#e2ece7" />
+      <text x="204" y="18" text-anchor="middle" font-size="11.8" font-weight="600" fill="#12372f">Inertia</text>
+
+      <rect x="250" y="0" width="96" height="28" rx="8" fill="#ddf0ea" stroke="#b9dcd1" stroke-width="1" />
+      <text x="298" y="18" text-anchor="middle" font-size="11.8" font-weight="700" fill="#0b5f55">Kom IT Man</text>
+    </g>
+  </g>
+
+  <!-- 3. Right Dashboard Showcase Window (Safe Zone: x=562..1094, y=148..652) -->
+  <g filter="url(#fsCardShadow)">
+    <rect x="562" y="148" width="532" height="504" rx="20" fill="#f4f7f5" stroke="#d5e1db" stroke-width="1.4" />
+  </g>
+
+  <!-- Dashboard Inner Layout (Clipped to rounded window) -->
+  <g clip-path="url(#fsWindowClip)" font-family="Inter, 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif">
+    <!-- Left Deep-Teal Sidebar (#12372f, authentic to farmasight.css) -->
+    <rect x="562" y="148" width="124" height="504" fill="#12372f" />
+
+    <!-- Sidebar Brand Header -->
+    <g transform="translate(576, 168)">
+      <rect x="0" y="0" width="24" height="24" rx="6" fill="#0f6e62" />
+      <circle cx="12" cy="12" r="5" fill="none" stroke="#ffffff" stroke-width="2" />
+      <circle cx="12" cy="12" r="2" fill="#5eead4" />
+      <text x="31" y="11" font-size="11.5" font-weight="800" fill="#ffffff">FarmaSight</text>
+      <text x="31" y="21.5" font-size="7.2" font-weight="600" letter-spacing="0.6" fill="#9bc2b5">AI STOCK INTEL</text>
+    </g>
+    <line x1="574" y1="205" x2="674" y2="205" stroke="#24493f" stroke-width="1" />
+
+    <!-- Sidebar Nav Items -->
+    <text x="576" y="224" font-size="8" font-weight="700" letter-spacing="0.8" fill="#7aa698">WORKSPACE</text>
+
+    <!-- Active Item: 01 Ringkasan -->
+    <rect x="572" y="233" width="104" height="28" rx="7" fill="#1c5a4a" />
+    <text x="581" y="250.5" font-size="9.5" font-weight="700" fill="#a8d8ca">01</text>
+    <text x="598" y="250.5" font-size="10.2" font-weight="700" fill="#ffffff">Ringkasan</text>
+
+    <!-- Other Nav Items -->
+    <text x="581" y="279" font-size="9.5" font-weight="600" fill="#7aa698">02</text>
+    <text x="598" y="279" font-size="10" font-weight="500" fill="#b9d2c9">Prediksi obat</text>
+
+    <text x="581" y="305" font-size="9.5" font-weight="600" fill="#7aa698">03</text>
+    <text x="598" y="305" font-size="10" font-weight="500" fill="#b9d2c9">Cuaca BMKG</text>
+
+    <text x="581" y="331" font-size="9.5" font-weight="600" fill="#7aa698">04</text>
+    <text x="598" y="331" font-size="10" font-weight="500" fill="#b9d2c9">Pemesanan</text>
+
+    <text x="581" y="357" font-size="9.5" font-weight="600" fill="#7aa698">05</text>
+    <text x="598" y="357" font-size="10" font-weight="500" fill="#b9d2c9">Keterkaitan</text>
+
+    <text x="581" y="383" font-size="9.5" font-weight="600" fill="#7aa698">06</text>
+    <text x="598" y="383" font-size="10" font-weight="500" fill="#b9d2c9">Simulasi</text>
+
+    <!-- Sidebar Footer -->
+    <line x1="574" y1="582" x2="674" y2="582" stroke="#24493f" stroke-width="1" />
+    <rect x="576" y="594" width="76" height="19" rx="9.5" fill="#1c5a4a" />
+    <text x="614" y="606.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#d9efe8">PWA · OFFLINE</text>
+    <text x="576" y="628" font-size="8.8" fill="#8fb3a7">Tanpa data pasien</text>
+
+    <!-- Top White Header Bar of Main Area -->
+    <rect x="686" y="148" width="408" height="48" fill="#ffffff" />
+    <line x1="686" y1="196" x2="1094" y2="196" stroke="#e1e8e4" stroke-width="1.2" />
+    <text x="702" y="170" font-size="12" font-weight="800" fill="#10302a">Ringkasan Stok FKTP</text>
+    <text x="702" y="185" font-size="9.2" font-weight="500" fill="#5a6d66">Pantau risiko kekosongan 14 hari ke depan</text>
+    <rect x="990" y="161" width="88" height="22" rx="11" fill="#ddf0ea" />
+    <text x="1034" y="175" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0b5f55">AI · Human Loop</text>
+
+    <!-- Row 1: 3 Clinical KPI Cards with 4px colored left accent border (fs-kpi) -->
+    <!-- KPI 1: Red (Risiko Tinggi) -->
+    <g transform="translate(702, 210)">
+      <rect x="0" y="0" width="118" height="68" rx="10" fill="#ffffff" stroke="#e1e8e4" stroke-width="1" />
+      <rect x="0" y="0" width="4.5" height="68" rx="2.2" fill="#c2413a" />
+      <text x="13" y="27" font-size="20" font-weight="800" fill="#10302a">3 Obat</text>
+      <text x="13" y="43" font-size="10" font-weight="700" fill="#b42318">Risiko Tinggi</text>
+      <text x="13" y="57" font-size="8.5" fill="#5a6d66">Peluang habis &gt;75%</text>
+    </g>
+
+    <!-- KPI 2: Orange (Perlu Pantau) -->
+    <g transform="translate(831, 210)">
+      <rect x="0" y="0" width="118" height="68" rx="10" fill="#ffffff" stroke="#e1e8e4" stroke-width="1" />
+      <rect x="0" y="0" width="4.5" height="68" rx="2.2" fill="#b45f0b" />
+      <text x="13" y="27" font-size="20" font-weight="800" fill="#10302a">5 Obat</text>
+      <text x="13" y="43" font-size="10" font-weight="700" fill="#9a4f08">Risiko Sedang</text>
+      <text x="13" y="57" font-size="8.5" fill="#5a6d66">Saran pesan awal</text>
+    </g>
+
+    <!-- KPI 3: Teal (Stok Aman) -->
+    <g transform="translate(960, 210)">
+      <rect x="0" y="0" width="118" height="68" rx="10" fill="#ffffff" stroke="#e1e8e4" stroke-width="1" />
+      <rect x="0" y="0" width="4.5" height="68" rx="2.2" fill="#0f766e" />
+      <text x="13" y="27" font-size="20" font-weight="800" fill="#10302a">94%</text>
+      <text x="13" y="43" font-size="10" font-weight="700" fill="#0b5f55">Ketersediaan</text>
+      <text x="13" y="57" font-size="8.5" fill="#5a6d66">42 item terkendali</text>
+    </g>
+
+    <!-- Row 2: Bar Chart (Left) + BMKG Weather Alert Card (Right) -->
+    <!-- Left Card: Pola Kebutuhan Obat -->
+    <g transform="translate(702, 290)">
+      <rect x="0" y="0" width="226" height="172" rx="12" fill="#ffffff" stroke="#e1e8e4" stroke-width="1" />
+      <text x="14" y="22" font-size="11.5" font-weight="800" fill="#10302a">Pola kebutuhan obat</text>
+      <rect x="164" y="10" width="48" height="17" rx="8.5" fill="#ddf0ea" />
+      <text x="188" y="21.2" text-anchor="middle" font-size="8.2" font-weight="700" fill="#0b5f55">MINGGUAN</text>
+      <text x="14" y="36" font-size="8.8" fill="#5a6d66">Parasetamol 500mg · tren naik +24%</text>
+
+      <!-- Chart gridlines -->
+      <line x1="14" y1="68" x2="212" y2="68" stroke="#eef3f0" stroke-width="1" stroke-dasharray="3 3" />
+      <line x1="14" y1="102" x2="212" y2="102" stroke="#eef3f0" stroke-width="1" stroke-dasharray="3 3" />
+      <line x1="14" y1="138" x2="212" y2="138" stroke="#dce6e1" stroke-width="1.2" />
+
+      <!-- Bars (#a8d8ca historical, #0e7468 latest peak — exact farmasight.css!) -->
+      <rect x="20" y="106" width="16" height="32" rx="3" fill="#a8d8ca" />
+      <rect x="44" y="96" width="16" height="42" rx="3" fill="#a8d8ca" />
+      <rect x="68" y="102" width="16" height="36" rx="3" fill="#a8d8ca" />
+      <rect x="92" y="88" width="16" height="50" rx="3" fill="#a8d8ca" />
+      <rect x="116" y="82" width="16" height="56" rx="3" fill="#a8d8ca" />
+      <rect x="140" y="72" width="16" height="66" rx="3" fill="#a8d8ca" />
+      <rect x="164" y="64" width="16" height="74" rx="3" fill="#a8d8ca" />
+      <rect x="188" y="52" width="18" height="86" rx="3" fill="#0e7468" />
+
+      <!-- Forecast dashed trendline -->
+      <polyline points="28,104 52,94 76,99 100,85 124,79 148,69 172,61 197,49" fill="none" stroke="#10302a" stroke-width="1.5" stroke-dasharray="3 3" stroke-opacity="0.5" />
+      <circle cx="197" cy="49" r="3.2" fill="#0e7468" stroke="#ffffff" stroke-width="1.4" />
+
+      <!-- Week ticks -->
+      <text x="28" y="153" text-anchor="middle" font-size="8.2" fill="#5a6d66">M1</text>
+      <text x="52" y="153" text-anchor="middle" font-size="8.2" fill="#5a6d66">M2</text>
+      <text x="76" y="153" text-anchor="middle" font-size="8.2" fill="#5a6d66">M3</text>
+      <text x="100" y="153" text-anchor="middle" font-size="8.2" fill="#5a6d66">M4</text>
+      <text x="124" y="153" text-anchor="middle" font-size="8.2" fill="#5a6d66">M5</text>
+      <text x="148" y="153" text-anchor="middle" font-size="8.2" fill="#5a6d66">M6</text>
+      <text x="172" y="153" text-anchor="middle" font-size="8.2" fill="#5a6d66">M7</text>
+      <text x="197" y="153" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0e7468">M8</text>
+    </g>
+
+    <!-- Right Card: Sinyal Cuaca BMKG -->
+    <g transform="translate(940, 290)">
+      <rect x="0" y="0" width="138" height="172" rx="12" fill="#ffffff" stroke="#e1e8e4" stroke-width="1" />
+      <rect x="12" y="12" width="76" height="18" rx="9" fill="#e3ecfb" />
+      <text x="50" y="23.8" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1f4da8">SINYAL BMKG</text>
+
+      <text x="12" y="48" font-size="11.5" font-weight="800" fill="#10302a">Waspada Hujan</text>
+      <text x="12" y="63" font-size="9" fill="#5a6d66">Prakiraan 3 hari</text>
+
+      <!-- Weather metric box -->
+      <rect x="12" y="73" width="114" height="44" rx="8" fill="#f4f8ff" stroke="#d5e2f7" stroke-width="1" />
+      <text x="22" y="94" font-size="16" font-weight="800" fill="#1f4da8">±42 mm</text>
+      <text x="22" y="109" font-size="8.5" font-weight="600" fill="#4f648a">Potensi lonjakan ISPA</text>
+
+      <line x1="12" y1="128" x2="126" y2="128" stroke="#e9f0ec" stroke-width="1" />
+      <rect x="12" y="137" width="114" height="23" rx="6" fill="#0f6e62" />
+      <text x="69" y="151.8" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">Tinjau peringatan →</text>
+    </g>
+
+    <!-- Row 3: Daftar Prediksi Kekosongan Mini-Table -->
+    <g transform="translate(702, 474)">
+      <rect x="0" y="0" width="376" height="162" rx="12" fill="#ffffff" stroke="#e1e8e4" stroke-width="1" />
+      <text x="14" y="23" font-size="11.5" font-weight="800" fill="#10302a">Daftar prediksi kekosongan (14 hari)</text>
+      <text x="362" y="23" text-anchor="end" font-size="9" font-weight="600" fill="#0f6e62">Ekspor CSV ↗</text>
+
+      <!-- Table Header -->
+      <rect x="12" y="33" width="352" height="22" rx="5" fill="#f4f7f5" />
+      <text x="20" y="47" font-size="8.5" font-weight="700" fill="#5a6d66">NAMA OBAT</text>
+      <text x="172" y="47" font-size="8.5" font-weight="700" fill="#5a6d66">ESTIMASI</text>
+      <text x="242" y="47" font-size="8.5" font-weight="700" fill="#5a6d66">PELUANG</text>
+      <text x="304" y="47" font-size="8.5" font-weight="700" fill="#5a6d66">RISIKO</text>
+
+      <!-- Row 1: Parasetamol (Tinggi) -->
+      <circle cx="22" cy="72" r="3.5" fill="#c2413a" />
+      <text x="32" y="75.5" font-size="10" font-weight="700" fill="#10302a">Parasetamol 500mg</text>
+      <text x="172" y="75.5" font-size="9.5" fill="#5a6d66">4 hari</text>
+      <text x="242" y="75.5" font-size="9.8" font-weight="700" fill="#10302a">88%</text>
+      <rect x="302" y="63" width="54" height="18" rx="9" fill="#fde7e4" />
+      <text x="329" y="75" text-anchor="middle" font-size="8.5" font-weight="700" fill="#b42318">Tinggi</text>
+      <line x1="14" y1="88" x2="362" y2="88" stroke="#eef3f0" stroke-width="1" />
+
+      <!-- Row 2: Amoksisilin (Sedang) -->
+      <circle cx="22" cy="105" r="3.5" fill="#b45f0b" />
+      <text x="32" y="108.5" font-size="10" font-weight="700" fill="#10302a">Amoksisilin 500mg</text>
+      <text x="172" y="108.5" font-size="9.5" fill="#5a6d66">9 hari</text>
+      <text x="242" y="108.5" font-size="9.8" font-weight="700" fill="#10302a">62%</text>
+      <rect x="302" y="96" width="54" height="18" rx="9" fill="#fdefd9" />
+      <text x="329" y="108" text-anchor="middle" font-size="8.5" font-weight="700" fill="#9a4f08">Sedang</text>
+      <line x1="14" y1="121" x2="362" y2="121" stroke="#eef3f0" stroke-width="1" />
+
+      <!-- Row 3: Oralit Sachet (Pantau) -->
+      <circle cx="22" cy="138" r="3.5" fill="#2f5fbf" />
+      <text x="32" y="141.5" font-size="10" font-weight="700" fill="#10302a">Oralit Sachet</text>
+      <text x="172" y="141.5" font-size="9.5" fill="#5a6d66">12 hari</text>
+      <text x="242" y="141.5" font-size="9.8" font-weight="700" fill="#10302a">41%</text>
+      <rect x="302" y="129" width="54" height="18" rx="9" fill="#e3ecfb" />
+      <text x="329" y="141" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1f4da8">Pantau</text>
+    </g>
+  </g>
+</svg>

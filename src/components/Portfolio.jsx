@@ -69,7 +69,7 @@ const ProjectPreview = ({ item }) => {
   );
 };
 
-const FEATURED_LIMIT = 3;
+const FEATURED_LIMIT = 6;
 
 const Portfolio = ({ portfolio }) => {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -78,8 +78,7 @@ const Portfolio = ({ portfolio }) => {
   const [showAll, setShowAll] = useState(false);
   const trackRef = useRef(null);
   const items = portfolio.items || [];
-  const featuredItems = items.slice(0, FEATURED_LIMIT);
-  const extraItems = items.slice(FEATURED_LIMIT);
+  const extraCount = Math.max(0, items.length - FEATURED_LIMIT);
 
   const openProject = (item) => {
     setSelectedProject(item);
@@ -88,10 +87,10 @@ const Portfolio = ({ portfolio }) => {
 
   const handleTrackScroll = () => {
     const el = trackRef.current;
-    if (!el || featuredItems.length === 0) return;
-    const cardWidth = el.scrollWidth / featuredItems.length;
+    if (!el || items.length === 0) return;
+    const cardWidth = el.scrollWidth / items.length;
     const idx = Math.round(el.scrollLeft / cardWidth);
-    setActiveSlide(Math.max(0, Math.min(featuredItems.length - 1, idx)));
+    setActiveSlide(Math.max(0, Math.min(items.length - 1, idx)));
   };
 
   const renderProjectCard = (item, idx) => {
@@ -218,30 +217,36 @@ const Portfolio = ({ portfolio }) => {
         </div>
       </Reveal>
 
-      {/* Mobile: Horizontal Swipe Carousel | Desktop (md+): 3-Column Grid */}
+      {/* Mobile: All projects in 1 horizontal swipe carousel | Desktop (md+): 1 seamless grid (top 3 default, expand seamlessly) */}
       <div
         ref={trackRef}
         onScroll={handleTrackScroll}
         className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-7 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-5 px-5 md:mx-0 md:px-0 pb-2 md:pb-0"
       >
-        {featuredItems.map((item, idx) => (
-          <div
-            key={item.id}
-            className="w-[84vw] max-w-[340px] shrink-0 snap-center md:w-auto md:max-w-none"
-          >
-            {renderProjectCard(item, idx)}
-          </div>
-        ))}
+        {items.map((item, idx) => {
+          const isExtraOnDesktop = idx >= FEATURED_LIMIT && !showAll;
+
+          return (
+            <div
+              key={item.id}
+              className={`w-[84vw] max-w-[340px] shrink-0 snap-center md:w-auto md:max-w-none ${
+                isExtraOnDesktop ? "md:hidden" : ""
+              }`}
+            >
+              {renderProjectCard(item, idx)}
+            </div>
+          );
+        })}
       </div>
 
-      {/* Mobile Swipe Indicators */}
-      {featuredItems.length > 1 && (
+      {/* Mobile Swipe Indicators (all projects) */}
+      {items.length > 1 && (
         <div className="flex md:hidden items-center justify-between mt-4">
           <span className="text-xs text-[#94a3b8]">
-            Geser untuk proyek lainnya
+            Geser untuk proyek lainnya ({activeSlide + 1}/{items.length})
           </span>
           <div className="flex items-center gap-1.5">
-            {featuredItems.map((item, idx) => (
+            {items.map((item, idx) => (
               <button
                 key={item.id}
                 type="button"
@@ -258,37 +263,27 @@ const Portfolio = ({ portfolio }) => {
         </div>
       )}
 
-      {/* Additional Projects (Expandable) */}
-      {extraItems.length > 0 && (
-        <div className="mt-7 sm:mt-9">
-          {showAll && (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-7 mb-7">
-              {extraItems.map((item, idx) => (
-                <div key={item.id}>{renderProjectCard(item, idx)}</div>
-              ))}
-            </div>
-          )}
-
-          <div className="flex justify-center">
-            <button
-              type="button"
-              onClick={() => setShowAll((prev) => !prev)}
-              aria-expanded={showAll}
-              className="glass-cta inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium text-[#e2e8f0]"
-            >
-              {showAll ? (
-                <>
-                  <span>Tampilkan Lebih Sedikit</span>
-                  <ChevronUp className="w-4 h-4 text-[#38bdf8]" />
-                </>
-              ) : (
-                <>
-                  <span>Lihat Proyek Lainnya (+{extraItems.length})</span>
-                  <ChevronDown className="w-4 h-4 text-[#38bdf8]" />
-                </>
-              )}
-            </button>
-          </div>
+      {/* Desktop Expand/Collapse Toggle (seamlessly reveals extra items inside the same grid) */}
+      {extraCount > 0 && (
+        <div className="hidden md:flex justify-center mt-9">
+          <button
+            type="button"
+            onClick={() => setShowAll((prev) => !prev)}
+            aria-expanded={showAll}
+            className="glass-cta inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium text-[#e2e8f0]"
+          >
+            {showAll ? (
+              <>
+                <span>Tampilkan Lebih Sedikit</span>
+                <ChevronUp className="w-4 h-4 text-[#38bdf8]" />
+              </>
+            ) : (
+              <>
+                <span>Lihat Proyek Lainnya (+{extraCount})</span>
+                <ChevronDown className="w-4 h-4 text-[#38bdf8]" />
+              </>
+            )}
+          </button>
         </div>
       )}
 

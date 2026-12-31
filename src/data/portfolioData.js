@@ -463,6 +463,21 @@ export const portfolioData = {
         description:
           "Meraih predikat Finalis pada kompetisi AI & Coding Dashboard Challenge melalui proyek \"Paradoks Mesuji\" dalam rangkaian kegiatan Festival dan Expo Sains Data Tingkat Nasional Tahun 2026, mewakili Politeknik Negeri Lhokseumawe.",
       },
+      {
+        id: "finalis-playit-polinema-2026",
+        title: "Finalis Top 10 — Play IT! PLUS Hackathon Deeptech",
+        projectName: "FarmaSight",
+        event:
+          "Kompetisi Nasional Play IT! PLUS Hackathon Deeptech (Tahap 2)",
+        organizer: "Politeknik Negeri Malang (JTI · Ditjen Risbang · LPDP)",
+        location: "Malang",
+        date: "24 Oktober – 10 November 2026",
+        badge: "Finalis Top 10 · Nasional",
+        certificateNo: "38524/PL2.1/KM/2026",
+        certificateImage: "/images/cert-finalis-playit-polinema-2026.jpg",
+        description:
+          "Meraih predikat Finalis Top 10 pada Kompetisi Nasional Play IT! PLUS Hackathon Deeptech yang diselenggarakan oleh Politeknik Negeri Malang melalui proyek \"FarmaSight\" bersama Tim Kom IT Man, mewakili Politeknik Negeri Lhokseumawe.",
+      },
     ],
   },
 
@@ -472,22 +487,6 @@ export const portfolioData = {
     title: "Featured Projects",
     githubUrl: "https://github.com/ImamNawawi1c?tab=repositories",
     items: [
-      {
-        id: "paradoks-mesuji",
-        title: "Paradoks Mesuji",
-        badge: "Finalis Nasional",
-        badgeTone: "indigo",
-        year: "Des 2026",
-        mockupType: "datascience",
-        image: "/images/paradoks-mesuji-cover.svg",
-        shortDescription:
-          "Dashboard interaktif ketimpangan pendidikan 15 kab/kota Lampung berbasis data BPS 2015–2026 & K-Means clustering.",
-        description:
-          "Paradoks Mesuji adalah dashboard analitik & cerita data interaktif karya Tim KomitPNL (Finalis AI & Coding Dashboard Challenge — Festival & Expo Sains Data Nasional 2026). Menganalisis paradoks Kabupaten Mesuji yang memiliki angka kemiskinan terendah di Lampung namun capaian pendidikan (RLS, HLS, IPM) tertinggal, menggunakan pipeline Python (korelasi Spearman & K-Means 8 variabel z-score) dan visualisasi Apache ECharts di atas Next.js.",
-        techStack: ["Next.js", "TypeScript", "Python", "Apache ECharts"],
-        repoUrl: "",
-        liveUrl: "https://amirullah310.github.io/paradoks-mesuji/",
-      },
       {
         id: "dompetku",
         title: "DompetKu",
@@ -517,7 +516,7 @@ export const portfolioData = {
           "DompetKu adalah Progressive Web App (PWA) manajemen keuangan personal berbasis Django & Python. Dilengkapi kartu saku digital, pencatatan buku kas harian & hutang, perhitungan otomatis batas aman pengeluaran per hari, serta visualisasi grafik tren dan porsi pengeluaran per kategori.",
         techStack: ["Django", "Python", "JavaScript", "PWA"],
         repoUrl: "https://github.com/ImamNawawi1c/Dompetku",
-        liveUrl: "",
+        liveUrl: "https://dompetku100.pythonanywhere.com/",
       },
       {
         id: "palm-guard",
@@ -534,6 +533,38 @@ export const portfolioData = {
         techStack: ["Python", "CNN MobileNetV2", "OpenCV / PCD", "Tkinter"],
         repoUrl: "https://github.com/ImamNawawi1c/PalmGuard",
         liveUrl: "",
+      },
+      {
+        id: "farmasight",
+        title: "FarmaSight",
+        badge: "Finalis Top 10",
+        badgeTone: "cyan",
+        year: "Nov 2026",
+        mockupType: "datascience",
+        image: "/images/farmasight-cover.svg",
+        shortDescription:
+          "AI peringatan dini kekosongan obat FKTP berbasis prediksi kebutuhan 14 hari, sinyal cuaca BMKG, dan PWA offline.",
+        description:
+          "FarmaSight adalah sistem AI Stock Intelligence untuk Fasilitas Kesehatan Tingkat Pertama (FKTP) karya Tim Kom IT Man (Finalis Top 10 Play IT! PLUS Hackathon Deeptech — Politeknik Negeri Malang 2026). Dibangun dengan Laravel 13, React + Inertia.js, dan PWA, mencakup 6 modul utama: Ringkasan Stok, Prediksi Kekosongan 14 Hari, Peringatan Cuaca BMKG, Saran Pemesanan (human-in-the-loop), Analisis Keterkaitan Obat, dan Simulasi Backtest.",
+        techStack: ["Laravel 13", "React", "Inertia.js", "PWA · BMKG"],
+        repoUrl: "",
+        liveUrl: "",
+      },
+      {
+        id: "paradoks-mesuji",
+        title: "Paradoks Mesuji",
+        badge: "Finalis Nasional",
+        badgeTone: "indigo",
+        year: "Des 2026",
+        mockupType: "datascience",
+        image: "/images/paradoks-mesuji-cover.svg",
+        shortDescription:
+          "Dashboard interaktif ketimpangan pendidikan 15 kab/kota Lampung berbasis data BPS 2015–2026 & K-Means clustering.",
+        description:
+          "Paradoks Mesuji adalah dashboard analitik & cerita data interaktif karya Tim KomitPNL (Finalis AI & Coding Dashboard Challenge — Festival & Expo Sains Data Nasional 2026). Menganalisis paradoks Kabupaten Mesuji yang memiliki angka kemiskinan terendah di Lampung namun capaian pendidikan (RLS, HLS, IPM) tertinggal, menggunakan pipeline Python (korelasi Spearman & K-Means 8 variabel z-score) dan visualisasi Apache ECharts di atas Next.js.",
+        techStack: ["Next.js", "TypeScript", "Python", "Apache ECharts"],
+        repoUrl: "",
+        liveUrl: "https://amirullah310.github.io/paradoks-mesuji/",
       },
       {
         id: "tabah-elektronik",
