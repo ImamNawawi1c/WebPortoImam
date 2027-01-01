@@ -9,6 +9,7 @@ import {
   ExternalLink,
   ImagePlus,
   Leaf,
+  ShieldAlert,
   ShoppingBag,
   Wallet,
   X,
@@ -27,6 +28,7 @@ const badgeIcons = {
   datascience: Award,
   finance: Wallet,
   agritech: Leaf,
+  safety: ShieldAlert,
   ecommerce: ShoppingBag,
 };
 

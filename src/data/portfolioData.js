@@ -567,6 +567,22 @@ export const portfolioData = {
         liveUrl: "https://amirullah310.github.io/paradoks-mesuji/",
       },
       {
+        id: "crime-alert",
+        title: "Crime Alert",
+        badge: "Public Safety Web",
+        badgeTone: "cobalt",
+        year: "Des 2025",
+        mockupType: "safety",
+        image: "/images/crime-alert-cover.svg",
+        shortDescription:
+          "Platform pelaporan insiden komunitas & pusat kendali analitik kepolisian berbasis Laravel 12, Chart.js, dan DomPDF.",
+        description:
+          "Crime Alert adalah platform web full-stack pelaporan dan analisis kejahatan komunitas berbasis Laravel 12 (dirilis 18 Desember 2025). Menyediakan dua portal terpisah: Warga dapat mengirim laporan insiden secara cepat & rahasia serta memantau status penanganan real-time; Admin Kepolisian dilengkapi Pusat Kendali, filter server-side, penugasan petugas dinamis, grafik tren 12 bulan & kategori (Chart.js), serta cetak laporan resmi PDF (DomPDF).",
+        techStack: ["Laravel 12", "Tailwind CSS", "Alpine.js", "Chart.js"],
+        repoUrl: "https://github.com/ImamNawawi1c/crime-alert",
+        liveUrl: "",
+      },
+      {
         id: "tabah-elektronik",
         title: "Tabah Elektronik",
         badge: "E-Commerce & Admin",
