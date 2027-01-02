@@ -492,30 +492,38 @@ export const portfolioData = {
         title: "DompetKu",
         badge: "Personal Finance PWA",
         badgeTone: "cobalt", // cobalt | cyan | indigo
-        year: "Des 2026",
+        year: "Jan 2027",
         mockupType: "finance",
-        image: "/images/dompetku-cover.jpg",
+        image: "/images/dompetku/slide-1-cover.jpg",
         logo: "/images/dompetku-logo.png",
         gallery: [
           {
-            src: "/images/dompetku-cover.jpg",
-            caption: "DompetKu — Uang Saku Terkendali dalam Satu PWA",
+            src: "/images/dompetku/slide-1-cover.jpg",
+            caption:
+              "DompetKu v2 — Multi-Dompet, Batas Aman Harian & Glass PWA",
           },
           {
-            src: "/images/dompetku.jpg",
-            caption: "Dashboard Buku Kas, Kartu Saldo & Batas Aman Harian",
+            src: "/images/dompetku/slide-2-beranda.png",
+            caption:
+              "Beranda Glassmorphism, Kartu Saku 3D & Saldo Multi-Dompet (BSI, Bank Aceh, BSN, BRI, DANA)",
           },
           {
-            src: "/images/dompetku-chart.png",
-            caption: "Grafik Tren Pengeluaran & Porsi per Kategori",
+            src: "/images/dompetku/slide-3-analitik.png",
+            caption:
+              "Grafik Tren Pengeluaran, Porsi per Kategori & Arus Kas per Dompet",
+          },
+          {
+            src: "/images/dompetku/slide-4-riwayat.png",
+            caption:
+              "Riwayat Transaksi, Filter Bank/E-Money, Transfer & Kalender Interaktif",
           },
         ],
         shortDescription:
-          "Aplikasi PWA kas harian untuk mencatat pengeluaran, batas aman per hari, pelacakan hutang, dan analitik kategori.",
+          "Progressive Web App (PWA) manajemen multi-dompet Bank & E-Money, batas aman harian, dan analitik keuangan.",
         description:
-          "DompetKu adalah Progressive Web App (PWA) manajemen keuangan personal berbasis Django & Python. Dilengkapi kartu saku digital, pencatatan buku kas harian & hutang, perhitungan otomatis batas aman pengeluaran per hari, serta visualisasi grafik tren dan porsi pengeluaran per kategori.",
-        techStack: ["Django", "Python", "JavaScript", "PWA"],
-        repoUrl: "https://github.com/ImamNawawi1c/Dompetku",
+          "DompetKu adalah Progressive Web App (PWA) manajemen keuangan personal berbasis Django & Python dengan antarmuka Glassmorphism. Mendukung saldo terpisah lintas rekening bank & e-money (Tunai, BSI, Bank Aceh, BSN, BRI, DANA, ShopeePay, GoPay, OVO), transfer antar dompet, kartu saku 3D interaktif, kalkulator otomatis batas aman pengeluaran harian, 2 mode hapus transaksi, pencatatan hutang-piutang, serta analitik grafik tren & kalender interaktif.",
+        techStack: ["Django", "Python", "JavaScript", "Chart.js", "PWA"],
+        repoUrl: "https://github.com/ImamNawawi1c/DompetKu",
         liveUrl: "https://dompetku100.pythonanywhere.com/",
       },
       {

@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preview Kartu Portofolio — DompetKu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <style>
+        /* =====================================================================
+           PREVIEW WRAPPER (Hanya untuk melihat preview di browser lokal)
+           ===================================================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #07080d;
+            color: #f3f4f6;
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            gap: 20px;
+        }
+
+        .preview-hint {
+            font-size: 13px;
+            color: #71717a;
+            text-align: center;
+        }
+
+        .preview-hint strong {
+            color: #d4d4d8;
+        }
+
+        /* =====================================================================
+           MULAI COPY CSS DI SINI UNTUK WEB PORTOFOLIO KAMU
+           ===================================================================== */
+        :root {
+            --pk-card-bg: #101218;
+            --pk-card-border: rgba(255, 255, 255, 0.08);
+            --pk-card-hover-border: rgba(59, 130, 246, 0.55);
+            --pk-card-hover-glow: 0 0 0 1px rgba(59, 130, 246, 0.35), 0 18px 42px rgba(29, 78, 216, 0.22);
+            --pk-accent-badge-bg: #2563eb;     /* Ganti ke #bef264 + teks #09090b jika ingin seragam lime */
+            --pk-accent-badge-text: #ffffff;
+            --pk-accent-lime: #bef264;         /* Warna panah & highlight judul ala kartu portofoliomu */
+            --pk-text-main: #f8fafc;
+            --pk-text-muted: #9ca3af;
+            --pk-text-subtle: #71717a;
+        }
+
+        .portfolio-card-dompetku {
+            width: 100%;
+            max-width: 390px;
+            background: var(--pk-card-bg);
+            border: 1px solid var(--pk-card-border);
+            border-radius: 18px;
+            overflow: hidden;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            transition:
+                transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 260ms ease,
+                box-shadow 260ms ease;
+        }
+
+        .portfolio-card-dompetku:hover {
+            transform: translateY(-4px);
+            border-color: var(--pk-card-hover-border);
+            box-shadow: var(--pk-card-hover-glow);
+        }
+
+        /* Thumbnail Container */
+        .pk-thumb {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 10.2;
+            overflow: hidden;
+            background: #071124;
+        }
+
+        .pk-thumb-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), filter 280ms ease;
+        }
+
+        .portfolio-card-dompetku:hover .pk-thumb-img {
+            transform: scale(1.04);
+            filter: blur(3px) brightness(0.68);
+        }
+
+        /* Top Overlay Badges */
+        .pk-badges {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .pk-badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            background: var(--pk-accent-badge-bg);
+            color: var(--pk-accent-badge-text);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+        }
+
+        .pk-badge-pill svg {
+            width: 13px;
+            height: 13px;
+            flex-shrink: 0;
+        }
+
+        .pk-date-pill {
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-family: "JetBrains Mono", monospace;
+            font-size: 11px;
+            font-weight: 600;
+            color: #e4e4e7;
+            background: rgba(9, 11, 18, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(8px);
+        }
+
+        /* Hover Overlay Button ("Lihat Detail") */
+        .pk-hover-cta {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            z-index: 2;
+            opacity: 0;
+            transition: opacity 220ms ease;
+        }
+
+        .portfolio-card-dompetku:hover .pk-hover-cta {
+            opacity: 1;
+        }
+
+        .pk-detail-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 999px;
+            border: none;
+            background: #ffffff;
+            color: #09090b;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+            transform: translateY(6px);
+            transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+        }
+
+        .portfolio-card-dompetku:hover .pk-detail-btn {
+            transform: translateY(0);
+        }
+
+        .pk-detail-btn svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        /* Card Content Body */
+        .pk-body {
+            padding: 20px 20px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .pk-title {
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--pk-text-main);
+            transition: color 200ms ease;
+        }
+
+        .portfolio-card-dompetku:hover .pk-title {
+            color: var(--pk-accent-lime);
+        }
+
+        .pk-desc {
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: var(--pk-text-muted);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .pk-footer {
+            margin-top: 12px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .pk-category {
+            font-size: 12.5px;
+            font-weight: 500;
+            color: var(--pk-text-subtle);
+        }
+
+        .pk-arrow {
+            width: 18px;
+            height: 18px;
+            color: var(--pk-accent-lime);
+            transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .portfolio-card-dompetku:hover .pk-arrow {
+            transform: translate(3px, -3px);
+        }
+
+        /* =====================================================================
+           MODAL DETAIL PROYEK
+           ===================================================================== */
+        .pk-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: rgba(4, 6, 12, 0.78);
+            backdrop-filter: blur(8px);
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 220ms ease, visibility 220ms ease;
+        }
+
+        .pk-modal-backdrop.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .pk-modal {
+            width: 100%;
+            max-width: 680px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: #10131b;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65);
+            transform: translateY(12px) scale(0.98);
+            transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .pk-modal-backdrop.open .pk-modal {
+            transform: translateY(0) scale(1);
+        }
+
+        .pk-modal-hero {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #071124;
+            overflow: hidden;
+        }
+
+        .pk-modal-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .pk-modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 36px;
+            height: 36px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(9, 11, 18, 0.75);
+            color: #ffffff;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            transition: background 180ms ease;
+        }
+
+        .pk-modal-close:hover {
+            background: rgba(37, 99, 235, 0.85);
+        }
+
+        .pk-modal-content {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .pk-modal-head {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .pk-modal-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .pk-modal-title {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            color: #ffffff;
+        }
+
+        .pk-modal-summary {
+            font-size: 14px;
+            line-height: 1.65;
+            color: #a1a1aa;
+        }
+
+        .pk-modal-section h4 {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #71717a;
+            margin-bottom: 10px;
+        }
+
+        .pk-feature-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .pk-feature-list li {
+            font-size: 13px;
+            line-height: 1.5;
+            color: #d4d4d8;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 10px;
+            padding: 10px 12px;
+        }
+
+        .pk-feature-list strong {
+            color: #ffffff;
+            display: block;
+            margin-bottom: 2px;
+            font-size: 13px;
+        }
+
+        .pk-tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .pk-tech-chip {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 12px;
+            padding: 5px 10px;
+            border-radius: 8px;
+            background: rgba(37, 99, 235, 0.14);
+            border: 1px solid rgba(59, 130, 246, 0.28);
+            color: #93c5fd;
+        }
+
+        .pk-modal-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            flex-wrap: wrap;
+        }
+
+        .pk-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            height: 42px;
+            padding: 0 18px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 180ms ease, transform 180ms ease, border-color 180ms ease;
+        }
+
+        .pk-btn-primary {
+            background: #2563eb;
+            color: #ffffff;
+            border: 1px solid #3b82f6;
+        }
+
+        .pk-btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        .pk-btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: #e4e4e7;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .pk-btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.24);
+        }
+
+        @media (max-width: 600px) {
+            .pk-feature-list {
+                grid-template-columns: 1fr;
+            }
+            .pk-modal-actions .pk-btn {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <p class="preview-hint">Arahkan kursor ke kartu atau klik <strong>Lihat Detail</strong> untuk melihat interaksi penuh.</p>
+
+    <!-- =====================================================================
+         MULAI COPY HTML KARTU DI SINI
+         ===================================================================== -->
+    <article class="portfolio-card-dompetku" id="dompetkuCard" role="button" tabindex="0" aria-label="Lihat detail proyek DompetKu">
+        <div class="pk-thumb">
+            <img src="dompetku-cover.jpg" alt="Preview aplikasi DompetKu — Buku Kas Harian & PWA" class="pk-thumb-img">
+
+            <div class="pk-badges">
+                <span class="pk-badge-pill">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
+                        <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+                    </svg>
+                    <span>FinTech PWA</span>
+                </span>
+                <span class="pk-date-pill">Des 2026</span>
+            </div>
+
+            <div class="pk-hover-cta">
+                <button type="button" class="pk-detail-btn" id="openDompetkuModal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                    <span>Lihat Detail</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="pk-body">
+            <h3 class="pk-title">DompetKu</h3>
+            <p class="pk-desc">
+                Aplikasi Web &amp; PWA Manajemen Uang Saku, Batas Aman Harian, dan Catatan Hutang
+            </p>
+            <div class="pk-footer">
+                <span class="pk-category">Full-Stack Web &amp; PWA</span>
+                <svg class="pk-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7M7 7h10v10"/>
+                </svg>
+            </div>
+        </div>
+    </article>
+
+    <!-- =====================================================================
+         MODAL DETAIL PROYEK DOMPETKU
+         ===================================================================== -->
+    <div class="pk-modal-backdrop" id="dompetkuModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="dompetkuModalTitle">
+        <div class="pk-modal">
+            <div class="pk-modal-hero">
+                <img src="dompetku-cover.jpg" alt="Cover DompetKu">
+                <button type="button" class="pk-modal-close" id="closeDompetkuModal" aria-label="Tutup detail">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M18 6 6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="pk-modal-content">
+                <div class="pk-modal-head">
+                    <div class="pk-modal-meta">
+                        <span class="pk-badge-pill">FinTech PWA</span>
+                        <span class="pk-date-pill">Des 2026</span>
+                    </div>
+                    <h2 class="pk-modal-title" id="dompetkuModalTitle">DompetKu — Buku Kas Harian &amp; PWA</h2>
+                    <p class="pk-modal-summary">
+                        Aplikasi manajemen keuangan pribadi berbasis Django &amp; Progressive Web App (PWA) dengan isolasi data multi-user. Dirancang untuk membantu mengatur uang saku mingguan maupun bulanan melalui kalkulator <strong>Batas Aman Harian</strong> yang adaptif, analitik tren interaktif, dan pencatatan hutang-piutang yang tersinkron dengan saldo.
+                    </p>
+                </div>
+
+                <div class="pk-modal-section">
+                    <h4>Fitur Unggulan</h4>
+                    <ul class="pk-feature-list">
+                        <li>
+                            <strong>Batas Aman Harian Adaptif</strong>
+                            Membagi sisa saldo ke sisa hari menuju jadwal terima uang berikutnya (mingguan/bulanan) + dana cadangan.
+                        </li>
+                        <li>
+                            <strong>Saldo Real-Time &amp; Kartu Saku</strong>
+                            Saldo otomatis berkurang tiap pengeluaran dicatat, lengkap dengan penyesuaian saldo fisik &amp; riwayat mutasi.
+                        </li>
+                        <li>
+                            <strong>Grafik Tren &amp; Kalender Interaktif</strong>
+                            Visualisasi Chart.js (7 hari, mingguan, bulanan) + kalender bertitik untuk filter transaksi per tanggal.
+                        </li>
+                        <li>
+                            <strong>Slide Hutang &amp; Piutang</strong>
+                            Catat hutang ke saya &amp; hutang saya dengan opsi otomatis memperbarui saldo saat pinjam maupun lunas.
+                        </li>
+                        <li>
+                            <strong>Installable PWA &amp; Dark Mode</strong>
+                            Bisa dipasang di layar utama HP/Desktop dengan splash screen kustom, service worker, dan halaman offline.
+                        </li>
+                        <li>
+                            <strong>Auth 3D Card &amp; Panel Admin</strong>
+                            Login/register modern, isolasi data penuh per akun, serta dashboard Admin DompetKu responsif.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="pk-modal-section">
+                    <h4>Tech Stack</h4>
+                    <div class="pk-tech-stack">
+                        <span class="pk-tech-chip">Django 5.2</span>
+                        <span class="pk-tech-chip">Python 3.13</span>
+                        <span class="pk-tech-chip">SQLite</span>
+                        <span class="pk-tech-chip">JavaScript</span>
+                        <span class="pk-tech-chip">Chart.js</span>
+                        <span class="pk-tech-chip">PWA / Service Worker</span>
+                        <span class="pk-tech-chip">HTML5 &amp; CSS3</span>
+                        <span class="pk-tech-chip">PythonAnywhere</span>
+                    </div>
+                </div>
+
+                <div class="pk-modal-actions">
+                    <a href="https://dompetku100.pythonanywhere.com" target="_blank" rel="noopener noreferrer" class="pk-btn pk-btn-primary">
+                        <span>Buka Live Demo</span>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                    </a>
+                    <a href="https://github.com/ImamNawawi1c/DompetKu" target="_blank" rel="noopener noreferrer" class="pk-btn pk-btn-secondary">
+                        <span>Lihat di GitHub</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const card = document.getElementById("dompetkuCard");
+            const modal = document.getElementById("dompetkuModal");
+            const closeBtn = document.getElementById("closeDompetkuModal");
+
+            function openModal() {
+                modal.classList.add("open");
+                modal.setAttribute("aria-hidden", "false");
+                document.body.style.overflow = "hidden";
+            }
+
+            function closeModal() {
+                modal.classList.remove("open");
+                modal.setAttribute("aria-hidden", "true");
+                document.body.style.overflow = "";
+            }
+
+            card.addEventListener("click", openModal);
+            card.addEventListener("keydown", function (e) {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    openModal();
+                }
+            });
+            closeBtn.addEventListener("click", closeModal);
+            modal.addEventListener("click", function (e) {
+                if (e.target === modal) closeModal();
+            });
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape") closeModal();
+            });
+        })();
+    </script>
+</body>
+</html>
